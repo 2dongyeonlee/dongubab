@@ -48,8 +48,8 @@ def lint(lines, sponsor=False, facts=None):
         for w in SOURCED_ONLY:
             if w in s and not (hearsay or marked or prize):
                 out.append((i, "위반", f"'{w}'는 출처 표기('~라는') 또는 [확인 필요] 필요"))
-        for w in NEEDS_VENDOR:
-            if w in s and "[업체 확인]" not in s:
+        for w in NEEDS_VENDOR:  # 업체 자료(--facts)에 있는 표현이면 업체 확인된 것으로 본다
+            if w in s and "[업체 확인]" not in s and not (facts and w in facts):
                 out.append((i, "위반", f"'{w}'는 업체 확인 전 금지"))
         if sponsor:
             for w in SPONSOR_BANNED:
